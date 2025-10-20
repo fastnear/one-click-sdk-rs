@@ -50,45 +50,12 @@ impl TokenResponse {
     }
 }
 /// Blockchain associated with the token
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum Blockchain {
-    #[serde(rename = "near")]
-    Near,
-    #[serde(rename = "eth")]
-    Eth,
-    #[serde(rename = "base")]
-    Base,
-    #[serde(rename = "arb")]
-    Arb,
-    #[serde(rename = "btc")]
-    Btc,
-    #[serde(rename = "sol")]
-    Sol,
-    #[serde(rename = "ton")]
-    Ton,
-    #[serde(rename = "doge")]
-    Doge,
-    #[serde(rename = "xrp")]
-    Xrp,
-    #[serde(rename = "zec")]
-    Zec,
-    #[serde(rename = "gnosis")]
-    Gnosis,
-    #[serde(rename = "bera")]
-    Bera,
-    #[serde(rename = "bsc")]
-    Bsc,
-    #[serde(rename = "pol")]
-    Pol,
-    #[serde(rename = "tron")]
-    Tron,
-    #[serde(rename = "sui")]
-    Sui,
-}
+#[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub struct Blockchain(pub String);
 
 impl Default for Blockchain {
     fn default() -> Blockchain {
-        Self::Near
+        Self("near".to_string())
     }
 }
 
